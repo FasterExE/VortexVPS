@@ -29,7 +29,7 @@ for cmd in curl wget python3 tar; do
 done
 
 printf '\n========================================\n'
-printf '       VortexVPS - API KEY CHECK\n'
+printf '       VortexVPS - API KEY CHECK bv2\n'
 printf '========================================\n'
 printf 'Enter your installation key (input hidden): '
 IFS= read -r -s API_KEY
