@@ -54,8 +54,12 @@ log 'API validation successful.'
 TMP_DIR="$(mktemp -d /tmp/vortexvps.XXXXXX)"
 cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
-log 'Downloading VortexVPS repository...'
-curl --fail --location --silent --show-error "$REPO_URL" -o "$TMP_DIR/repo.tar.gz" || die 'Repository download failed.'
+log 'Downloading VortexVPS repository (live progress)...'
+printf '\n[DOWNLOAD] VortexVPS repository from GitHub\n'
+curl --fail --location --progress-bar --show-error \
+    --output "$TMP_DIR/repo.tar.gz" "$REPO_URL" || die 'Repository download failed.'
+printf '\n'
+log 'Repository download completed.'
 mkdir -p "$TMP_DIR/extract"
 tar -xzf "$TMP_DIR/repo.tar.gz" -C "$TMP_DIR/extract" --strip-components=1 || die 'Could not extract repository archive.'
 [[ -d "$TMP_DIR/extract/Core" && -d "$TMP_DIR/extract/Resources" && -d "$TMP_DIR/extract/Addons" ]] || die 'Repository layout is missing Core, Resources, or Addons.'
